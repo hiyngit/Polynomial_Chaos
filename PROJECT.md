@@ -1,0 +1,24 @@
+# Polynomial Chaos — Project context
+
+Version: 4.1. Internal agent: PC_agent. Team: hiyn_team.
+
+## Goals
+Provide accessible education and reproducible numerical experiments in generalized polynomial chaos, uncertainty quantification, basis selection, conditioning and computational efficiency.
+
+## Architecture
+Self-contained HTML, CSS and JavaScript in index.html. Browser-side numerical computation. No server required. Benford research is intentionally excluded.
+
+## Mathematics
+Orthogonal expansions under probability measures, Wiener–Askey correspondence, weighted numerical orthogonalization, Gram matrices, weighted relative L2 errors and Monte Carlo comparison. Total-degree basis size is binomial(d+p,p).
+
+## Current limitations
+Univariate numerical engine. Parameterized Gamma/Beta comparison uses numerical matched bases. Empirical diagnostics are in-sample. Full browser testing and independent numerical validation pending.
+
+## Roadmap
+1. Independent numerical and browser validation.
+2. Explicit parameterized classical polynomial recurrences.
+3. Multivariate gPC and Sobol sensitivity indices.
+4. Sparse grids and adaptive approximation.
+5. Stochastic ODE/PDE applications.
+
+Maintain this document as implementation evolves.
