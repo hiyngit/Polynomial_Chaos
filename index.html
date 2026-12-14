@@ -66,4 +66,25 @@ const pc=document.querySelector('#pcExplorer > div');if(pc){const grid=pc.queryS
 const g=document.querySelector('#gpcLab .labResults');if(g){const plots=g.querySelector('.gplots');if(plots){const children=Array.from(plots.children);function pair(indices){const d=document.createElement('div');d.className='gplots';indices.forEach(i=>d.append(children[i]));return d;}views(g,[['Density & fit',[pair([0,1])]],['Basis comparison',[pair([2,3])]],['Gram matrices',[pair([4,5])]],['Convergence & spectrum',[pair([6,7])]]);plots.remove();}}
 const e=document.querySelector('#efficiency .labResults');if(e){const growth=document.getElementById('effGrowth'),charts=e.querySelector('.compactCharts'),title=e.querySelector('h3'),explanation=e.querySelector('.compactFold'),truth=document.getElementById('effTruth'),folds=Array.from(e.querySelectorAll(':scope > .compactFold')).filter(n=>n!==explanation);if(growth&&charts&&title&&explanation&&truth)views(e,[['Basis complexity',[growth]],['Accuracy & timing',[title,explanation,truth,charts]],['Detailed results',folds]]);}
 })();
-</script><style id="workspace-v44">@media(min-width:1000px){.layout,.splitLab{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.layout>aside,.labControls{min-width:0}.layout>div,.labResults{min-width:0}}header{padding:8px 18px}</style>
+</script><style id="workspace-v44">@media(min-width:1000px){.layout,.splitLab{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.layout>aside,.labControls{min-width:0}.layout>div,.labResults{min-width:0}}header{padding:8px 18px}</style><style id="workspace-v45">
+@media(min-width:1000px) and (min-height:620px){
+header{padding:5px 14px}header p{display:none}main{padding:3px 10px}#workspaceNav{padding:3px 0 5px}
+main>[role=tabpanel]:not(#intro){overflow:hidden;min-height:0}
+.layout,.splitLab{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.layout>div,.labResults{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.layout>aside,.labControls{padding:8px;overflow:auto;max-height:100%;min-height:0}
+.layout>aside label,.labControls label{margin-top:3px}.layout>aside button,.labControls button{margin-top:4px}select,input,textarea,button{padding:3px 6px}label{line-height:1.2}
+#efficiency:not([hidden]),#gpcLab:not([hidden]){display:flex;flex-direction:column;gap:3px;padding:8px}
+.splitLab{flex:1;min-height:0;align-items:stretch}.labControls{position:static}.labResults{height:100%}
+.resultNav{position:static;flex:none;margin:2px 0 4px;padding:0}.resultNav button{padding:3px 8px;font-size:12px}
+.metrics{flex:none;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:4px}.metric{padding:4px 6px}.metric strong{font-size:15px}
+.resultView:not([hidden]){flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.resultView>section{padding:6px;margin:0}.resultView .grid,.resultView .gplots,.resultView .compactCharts{gap:5px!important}
+.resultView .grid>section,.resultView .gplots>div,.resultView .compactCharts>div{padding:5px}
+.resultView canvas{display:block;width:100%;height:auto!important;max-height:clamp(90px,19vh,190px);object-fit:contain;aspect-ratio:auto}
+.resultView #response{max-height:clamp(90px,20vh,200px)}
+.resultView #effGrowth{max-height:45vh}.resultView h2{font-size:15px}.resultView h3{font-size:12px}.resultView p{font-size:12px;margin:3px 0}.resultView small{font-size:10px}
+#efficiency>.compactFold,#gpcLab>.compactFold{flex:none;margin:0;padding:3px 6px;font-size:11px}
+#gmetrics{font-size:12px;margin:3px 0}.labResults>p{font-size:11px;margin:3px 0}
+}
+</style>
