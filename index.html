@@ -189,4 +189,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:650px){#efficiency .labResults .mcCompactCharts{grid-template-columns:1fr}#efficiency .mcCompactCharts canvas{height:200px!important;max-height:200px!important}}
 </style><script id="workspace-v52-script">
 (function(){const results=document.querySelector('#efficiency .labResults');if(!results)return;const ids=[['effGrowth','Basis complexity'],['effError','Accuracy vs. evaluations'],['effTime','Time vs. evaluations']];if(ids.some(([id])=>!document.getElementById(id)))return;const grid=document.createElement('div');grid.className='mcCompactCharts';for(const [id,name] of ids){const c=document.getElementById(id),card=document.createElement('div'),h=document.createElement('h3');h.textContent=name;card.append(h,c);grid.append(card);}results.prepend(grid);results.querySelectorAll('.compactCharts').forEach(el=>{if(!el.querySelector('canvas'))el.remove()});results.querySelectorAll('.resultView').forEach(el=>{if(!el.querySelector('canvas,details,p,table,button,input,select'))el.remove()});})();
+</script><style id="workspace-v53">
+#efficiency .mcDetails{border:1px solid #dbe4ec;border-radius:8px;background:white;padding:8px}
+#efficiency .mcDetails::backdrop{background:#102b4377}
+#efficiency .mcDetails{width:min(1000px,94vw);max-height:85dvh;overflow:auto}
+#efficiency .mcDetails button{width:auto;margin:0 0 8px}
+#efficiency .mcDetailButtons{display:flex;gap:6px;flex-wrap:wrap}
+#efficiency .mcDetailButtons button{width:auto;margin:0;padding:5px 10px}
+#efficiency .mcMetrics{font-size:12px;line-height:1.4;background:#eaf4f5;padding:7px;border-radius:6px}
+@media(min-width:1100px) and (min-height:720px){
+#efficiency:not([hidden]){display:flex!important;flex-direction:column;flex:1 1 0;min-height:0;height:0!important;overflow:hidden!important;padding:8px;gap:5px}
+#efficiency .splitLab{display:grid;grid-template-columns:220px minmax(0,1fr);flex:1 1 0;min-height:0;align-items:start;gap:8px}
+#efficiency .labControls{padding:7px;max-height:none!important;overflow:visible!important}
+#efficiency .labControls>div[style]{gap:0!important}
+#efficiency .labControls label{margin-top:3px;font-size:11px;line-height:1.15}
+#efficiency .labControls input,#efficiency .labControls select{padding:2px 5px;font-size:12px;height:26px}
+#efficiency .labControls button{margin-top:4px;padding:4px;font-size:12px}
+#efficiency .labControls p{margin:4px 0}
+#efficiency .labResults{display:flex!important;flex-direction:column;gap:7px;min-height:0;overflow:visible!important}
+#efficiency .mcCompactCharts canvas{height:clamp(140px,20vh,160px)!important}
+}
+</style><script id="workspace-v53-script">
+(function(){const sec=document.getElementById('efficiency'),r=sec.querySelector('.labResults'),c=sec.querySelector('.labControls');if(!r||!c)return;
+const buttons=document.createElement('div');buttons.className='mcDetailButtons';
+function modal(name,nodes){if(!nodes.length)return;const d=document.createElement('dialog');d.className='mcDetails';d.setAttribute('aria-label',name);const close=document.createElement('button');close.type='button';close.textContent='Close';close.onclick=()=>d.close();d.append(close,...nodes);sec.append(d);const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>d.showModal();buttons.append(b);}
+const count=document.getElementById('effCount'),truth=document.getElementById('effTruth');const metrics=document.createElement('div');metrics.className='mcMetrics';metrics.append(count,truth);r.prepend(metrics);
+const table=document.getElementById('effRows').closest('table');modal('Detailed benchmark results',[table.closest('.compactFold')||table]);
+const theory=[...sec.querySelectorAll('.compactFold')].filter(n=>!n.closest('dialog'));modal('Theory and methodology',theory);
+const remaining=[...r.querySelectorAll(':scope > .resultView')];modal('Benchmark explanation',remaining.filter(n=>n.textContent.trim()));
+r.append(buttons);
+})();
 </script>
