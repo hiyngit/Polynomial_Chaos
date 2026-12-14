@@ -179,4 +179,14 @@ document.querySelectorAll('#workspaceNav button').forEach(b=>b.addEventListener(
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+</script><style id="workspace-v52">
+#efficiency .labResults .mcCompactCharts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:start}
+#efficiency .mcCompactCharts>div{min-width:0;padding:7px;border:1px solid #dbe4ec;border-radius:8px;background:white}
+#efficiency .mcCompactCharts h3{font-size:12px;margin:0 0 4px}
+#efficiency .mcCompactCharts canvas{display:block;width:100%!important;height:clamp(140px,20vh,160px)!important;max-width:100%!important;max-height:160px!important;object-fit:contain;cursor:zoom-in}
+#efficiency .labResults .compactFold{margin:5px 0}
+@media(max-width:1099px){#efficiency .labResults .mcCompactCharts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#efficiency .labResults .mcCompactCharts{grid-template-columns:1fr}#efficiency .mcCompactCharts canvas{height:200px!important;max-height:200px!important}}
+</style><script id="workspace-v52-script">
+(function(){const results=document.querySelector('#efficiency .labResults');if(!results)return;const ids=[['effGrowth','Basis complexity'],['effError','Accuracy vs. evaluations'],['effTime','Time vs. evaluations']];if(ids.some(([id])=>!document.getElementById(id)))return;const grid=document.createElement('div');grid.className='mcCompactCharts';for(const [id,name] of ids){const c=document.getElementById(id),card=document.createElement('div'),h=document.createElement('h3');h.textContent=name;card.append(h,c);grid.append(card);}results.prepend(grid);results.querySelectorAll('.compactCharts').forEach(el=>{if(!el.querySelector('canvas'))el.remove()});results.querySelectorAll('.resultView').forEach(el=>{if(!el.querySelector('canvas,details,p,table,button,input,select'))el.remove()});})();
 </script>
