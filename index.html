@@ -140,4 +140,28 @@ const pc=document.querySelector('#pcExplorer > div');if(pc){const metrics=docume
 const lab=document.querySelector('#gpcLab .labResults');if(lab){ggrid(lab,['gdensity','gfit','gpa','gpb','gconv','gcoef']);const d=document.createElement('details');d.className='dashboardExtra';const summary=document.createElement('summary');summary.textContent='Gram matrices A and B';d.append(summary);ggrid(d,['gga','ggb']);lab.append(d);lab.querySelectorAll(':scope > .resultView').forEach(v=>v.remove());}
 document.querySelectorAll('.compactFold').forEach(d=>d.open=false);
 })();
+</script><style id="workspace-v50">
+#intro:not([hidden]){min-height:0;max-height:none!important;overflow-wrap:anywhere}
+#intro .theoryGrid>*{min-width:0}
+@media(min-width:1100px) and (min-height:720px){
+main>#intro:not([hidden]){flex:1 1 0;min-height:0;height:0!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:14px;scrollbar-gutter:stable}
+}
+canvas[data-zoomable]{cursor:zoom-in}
+canvas[data-zoomable]:focus-visible{outline:3px solid #087e83;outline-offset:2px}
+#figureZoom{position:fixed;z-index:100000;box-sizing:border-box;background:white;color:#17354b;border:1px solid #b7c9d6;border-radius:12px;padding:12px;box-shadow:0 12px 45px #102b4355;pointer-events:none;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+#figureZoom strong{display:block;font-size:14px;margin-bottom:5px}
+#figureZoom canvas{display:block;width:100%;height:auto!important;max-height:calc(100dvh - 90px)!important;object-fit:contain}
+#figureZoom small{display:block;font-size:11px;margin-top:5px}
+</style><script id="workspace-v50-script">
+(function(){
+const popup=document.createElement('div');popup.id='figureZoom';popup.hidden=true;popup.setAttribute('aria-hidden','true');
+const title=document.createElement('strong'),preview=document.createElement('canvas'),hint=document.createElement('small');hint.textContent='Move away or press Esc to close. Click a plot to pin or unpin.';popup.append(title,preview,hint);document.body.append(popup);
+let source=null,pinned=false,frame=0;
+function close(){source=null;pinned=false;popup.hidden=true;cancelAnimationFrame(frame);}
+function paint(){if(!source||!source.isConnected||!source.getClientRects().length){close();return;}if(preview.width!==source.width)preview.width=source.width;if(preview.height!==source.height)preview.height=source.height;const ctx=preview.getContext('2d');ctx.clearRect(0,0,preview.width,preview.height);ctx.drawImage(source,0,0);frame=requestAnimationFrame(paint);}
+function place(){if(!source)return;const r=source.getBoundingClientRect();const width=Math.min(innerWidth-24,Math.max(480,Math.min(900,r.width*1.9)));popup.style.width=width+'px';popup.style.left=Math.max(12,Math.min(innerWidth-width-12,r.left+r.width/2-width/2))+'px';popup.style.top='12px';const h=popup.offsetHeight;popup.style.top=Math.max(12,Math.min(innerHeight-h-12,r.top+r.height/2-h/2))+'px';}
+function open(c){if(source===c)return;cancelAnimationFrame(frame);source=c;title.textContent=c.dataset.figureTitle;popup.hidden=false;paint();place();}
+document.querySelectorAll('canvas').forEach(c=>{if(c===preview)return;const parent=c.parentElement;const name=c.getAttribute('aria-label')||parent.querySelector('h2,h3')?.textContent||({effGrowth:'Basis complexity',effError:'Accuracy vs. evaluations',effTime:'Time vs. evaluations'})[c.id]||c.id;c.dataset.zoomable='true';c.dataset.figureTitle=name;c.tabIndex=0;c.setAttribute('aria-label',name+'; press Enter to enlarge, Escape to close');c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pinned)open(c)});c.addEventListener('pointerleave',()=>{if(!pinned&&source===c)close()});c.addEventListener('focus',()=>{if(!pinned&&c.matches(':focus-visible'))open(c)});c.addEventListener('blur',()=>{if(!pinned&&source===c)close()});function toggle(){if(pinned&&source===c){close();return;}open(c);pinned=true;}c.addEventListener('click',toggle);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('pointerdown',e=>{if(pinned&&e.target!==source)close()});window.addEventListener('resize',place);window.addEventListener('scroll',place,true);document.querySelectorAll('#workspaceNav button').forEach(b=>b.addEventListener('click',close));
+})();
 </script>
