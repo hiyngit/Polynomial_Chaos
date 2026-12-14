@@ -99,4 +99,45 @@ main>[role=tabpanel]:not(#intro){overflow:hidden;min-height:0}
 body{height:auto!important;min-height:100vh;overflow:visible!important;display:block!important}main{display:block!important;height:auto!important;overflow:visible!important;max-height:none!important}main>[role=tabpanel]:not([hidden]){height:auto!important;max-height:none!important;overflow:visible!important;min-height:0}main>.layout:not([hidden]){display:grid!important;overflow:visible!important}.layout>aside,.layout>div,.labControls,.labResults,.splitLab,.resultView:not([hidden]){height:auto!important;max-height:none!important;overflow:visible!important;min-height:0}.layout>aside,.labControls{position:static!important}.resultNav{position:static!important}.resultView:not([hidden]){display:block!important}.resultView canvas,canvas{height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain}.resultView>section{margin-bottom:8px}.resultView .grid,.resultView .gplots,.compactCharts{margin-bottom:8px}.labResults{display:block!important}#efficiency:not([hidden]),#gpcLab:not([hidden]){display:block!important}#intro{height:auto!important;overflow:visible!important}#workspaceNav{position:sticky;top:0}textarea{max-width:100%}table{overflow-wrap:anywhere}
 </style><script id="workspace-v47-script">
 (function(){document.querySelectorAll('.resultNav').forEach(nav=>{const parent=nav.parentElement;parent.querySelectorAll(':scope > .resultView').forEach(p=>{p.hidden=false;const b=nav.querySelector('[aria-controls="'+p.id+'"]');if(b){const h=document.createElement('h3');h.textContent=b.textContent;p.prepend(h);}});nav.remove();});document.querySelectorAll('.compactFold').forEach(d=>d.open=true);})();
-</script><style id="workspace-v48">@media(min-width:1000px){.layout,.splitLab{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}} </style>
+</script><style id="workspace-v48">@media(min-width:1000px){.layout,.splitLab{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}} </style><style id="workspace-v49">
+.dashboardCharts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:start}
+.dashboardCharts>section,.dashboardCharts>div{min-width:0;margin:0;padding:7px;border:1px solid #dbe4ec;border-radius:8px;background:white}
+.dashboardCharts canvas{display:block;width:100%;height:clamp(140px,19vh,160px)!important;max-height:none!important;object-fit:contain}
+.dashboardCharts h2,.dashboardCharts h3{font-size:12px;margin:0 0 3px}
+.dashboardCharts p,.dashboardCharts small{font-size:10px;line-height:1.25;margin:2px 0}
+.dashboardCharts small{display:block}
+.dashboardExtra{margin:4px 0;padding:5px 8px;border:1px solid #dbe4ec;border-radius:6px}
+.dashboardExtra .dashboardCharts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboardExtra[open]{max-height:35vh;overflow:auto}
+#gmetrics{white-space:pre-wrap;font-size:11px;line-height:1.4;margin:3px 0}
+@media(min-width:1100px) and (min-height:720px){
+body{height:100dvh!important;min-height:0!important;display:flex!important;flex-direction:column;overflow:hidden!important}
+header{flex:none;padding:5px 14px}main{display:flex!important;flex-direction:column;flex:1;min-height:0;overflow:hidden!important;width:100%;padding:3px 10px}
+#workspaceNav{flex:none;position:static;padding:3px 0 5px}
+main>[role=tabpanel]:not([hidden]){flex:1;min-height:0;overflow:auto!important;margin:0}
+main>.layout:not([hidden]),#gpcLab:not([hidden]){overflow:hidden!important}
+#pcExplorer,.splitLab{grid-template-columns:220px minmax(0,1fr);gap:8px;align-items:start}
+#pcExplorer>aside,#gpcLab .labControls{max-height:100%!important;overflow:auto!important;padding:7px}
+#pcExplorer>div,#gpcLab .labResults{min-width:0;max-height:100%!important;overflow:auto!important}
+#gpcLab:not([hidden]){display:flex!important;flex-direction:column;gap:3px;padding:7px}
+#gpcLab .splitLab{flex:1;min-height:0;align-items:stretch}
+#gpcLab>.compactFold{margin:0;padding:3px 6px;font-size:11px}
+#pcExplorer .metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.metric{font-size:11px;padding:5px}.metric strong{font-size:15px}
+#pcExplorer aside label,#gpcLab .labControls label{margin-top:3px;font-size:11px;line-height:1.2}
+#pcExplorer aside select,#pcExplorer aside input,#gpcLab .labControls select,#gpcLab .labControls input,#gpcLab textarea{font-size:12px;padding:3px 5px}
+#gpcLab .labControls .gcontrols{gap:2px!important}
+#pcExplorer aside button,#gpcLab .labControls button{font-size:12px;padding:4px;margin-top:4px}
+#pcExplorer aside output{font-size:11px}#gpcLab textarea{height:48px}
+}
+@media(max-width:1099px){.dashboardCharts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.dashboardCharts,.dashboardExtra .dashboardCharts{grid-template-columns:1fr}.dashboardCharts canvas{height:200px!important}.dashboardExtra[open]{max-height:none}}
+</style><script id="workspace-v49-script">
+(function(){
+function grid(parent,ids){const g=document.createElement('div');g.className='dashboardCharts';for(const id of ids){const c=document.getElementById(id);if(c)g.append(c.closest('section')||c.parentElement);}parent.prepend(g);return g;}
+function ggrid(parent,ids){const g=document.createElement('div');g.className='dashboardCharts';ids.forEach(id=>g.append(document.getElementById(id).parentElement));parent.append(g);return g;}
+const pc=document.querySelector('#pcExplorer > div');if(pc){const metrics=document.getElementById('metrics');const g=grid(pc,['response','polys','coeff','conv','hist']);pc.prepend(metrics);pc.querySelectorAll(':scope > .resultView').forEach(v=>{v.querySelectorAll('.compactFold').forEach(d=>pc.append(d));v.remove()});}
+const lab=document.querySelector('#gpcLab .labResults');if(lab){ggrid(lab,['gdensity','gfit','gpa','gpb','gconv','gcoef']);const d=document.createElement('details');d.className='dashboardExtra';const summary=document.createElement('summary');summary.textContent='Gram matrices A and B';d.append(summary);ggrid(d,['gga','ggb']);lab.append(d);lab.querySelectorAll(':scope > .resultView').forEach(v=>v.remove());}
+document.querySelectorAll('.compactFold').forEach(d=>d.open=false);
+})();
+</script>
