@@ -1,6 +1,6 @@
 # Polynomial Chaos — Project context
 
-Version: 4.3. Internal agent: PC_agent. Team: hiyn_team.
+Version: 4.6. Internal agent: PC_agent. Team: hiyn_team.
 
 ## Goals
 Provide accessible education and reproducible numerical experiments in generalized polynomial chaos, uncertainty quantification, basis selection, conditioning and computational efficiency.
@@ -28,3 +28,6 @@ Four workspace tabs, sticky left controls, two-column chart grids, collapsible t
 
 ## v4.3 interface revision
 Removed elementary and high school introduction content; retained college, PhD and professional. Added compact result views and fixed-height desktop workspace with responsive fallback. Numerical algorithms unchanged. Browser and deployment verification pending.
+
+## v4.4–4.6 interface revisions
+Removed header branding, compacted desktop charts, restored 215–245 px controls after testing a wider layout, and added eight expandable mathematical introduction sections in a responsive two-column grid. Numerical algorithms unchanged. Browser rendering and deployment verification remain pending.
