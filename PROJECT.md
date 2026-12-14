@@ -1,6 +1,6 @@
 # Polynomial Chaos — Project context
 
-Version: 4.1. Internal agent: PC_agent. Team: hiyn_team.
+Version: 4.2. Internal agent: PC_agent. Team: hiyn_team.
 
 ## Goals
 Provide accessible education and reproducible numerical experiments in generalized polynomial chaos, uncertainty quantification, basis selection, conditioning and computational efficiency.
@@ -22,3 +22,6 @@ Univariate numerical engine. Parameterized Gamma/Beta comparison uses numerical 
 5. Stochastic ODE/PDE applications.
 
 Maintain this document as implementation evolves.
+
+## v4.2 interface revision
+Four workspace tabs, sticky left controls, two-column chart grids, collapsible theory and detailed tables, responsive single-column fallback. Numerical algorithms unchanged. Browser rendering and live deployment verification pending.
