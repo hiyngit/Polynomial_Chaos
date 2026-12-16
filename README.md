@@ -5,7 +5,7 @@ An interactive, standalone generalized polynomial chaos and uncertainty quantifi
 ## Interactive labs
 
 - [Polynomial Chaos Exploration Lab](index.html) covers basis matching, orthogonality, and convergence.
-- [Monte Carlo vs. Polynomial Chaos](monte-carlo-vs-polynomial-chaos.html) compares uncertainty propagation in Lorenz–63, Lorenz–95, and a shallow-water model.
+- [MCPC_lab](https://hiyngit.github.io/Polynomial_Chaos/MCPC_lab.html) compares Monte Carlo and polynomial chaos for uncertainty propagation in Lorenz–63, Lorenz–95, and a shallow-water model.
 
 ## Usage
 Open either HTML file in a modern browser. No installation or external dependencies are required.
