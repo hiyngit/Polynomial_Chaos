@@ -2,8 +2,13 @@
 
 An interactive, standalone generalized polynomial chaos and uncertainty quantification research and education laboratory, developed under hiyn_team.
 
+## Interactive labs
+
+- [Polynomial Chaos Exploration Lab](index.html) covers basis matching, orthogonality, and convergence.
+- [Monte Carlo vs. Polynomial Chaos](monte-carlo-vs-polynomial-chaos.html) compares uncertainty propagation in Lorenz–63, Lorenz–95, and a shallow-water model.
+
 ## Usage
-Open `index.html` in a modern browser. No installation or external dependencies are required.
+Open either HTML file in a modern browser. No installation or external dependencies are required.
 
 ## Features
 - Wiener–Askey distribution and basis matching
